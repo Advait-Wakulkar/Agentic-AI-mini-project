@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `Project_Report.pdf` | Project document, APA 7th edition (student paper): problem statement, workflow with diagrams, tools, testing, how to run, individual contribution, references |
-| `Presentation.pptx` | Class presentation (9 slides, ~8–10 min), following the brief: 1 problem · 2 how the agent works (architecture, decisions, tools) · 3 demonstration (a success and problem cases, each as a real step-by-step trace: decision → tool call → tool result → outcome) and testing · 4 what I learned. Consulting-style action titles, sources and speaker notes on every slide |
+| `Presentation.pptx` | 3-minute class presentation (5 slides): 1 a one-minute elevator pitch (problem, the agent, the guarantee) · 2 how the agent decides (the loop and its 17 tools) · 3 demo of a problem case as a real trace (decision → tool call → tool result → approved, verified outcome) · 4 how success is checked · 5 what I learned. Speaker notes hold the script with timings |
 | `assets/` | Figures (generated) and screenshots from live runs of the app |
 
 The repository URL is set in `REPO` at the top of `build_report.py`.
