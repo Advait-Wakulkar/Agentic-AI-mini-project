@@ -1,0 +1,1742 @@
+[
+ {
+  "scenario": "single_candidate",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a 9:00 AM appointment with Dr. Chen on Monday, November 23, 2026 has opened up. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:12:35",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      1
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 1,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, a 9:00 AM appointment with Dr. Chen on Monday, November 23, 2026 has opened up. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 1,
+         "message": "Hi Avery, a 9:00 AM appointment with Dr. Chen on Monday, November 23, 2026 has opened up. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 1, \"message\": \"Hi Avery, a 9:00 AM appointment with Dr. Chen on Monday, November 23, 2026 has opened up. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "single_candidate",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a spot opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat to request it. Our staff will confirm it with you. Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:12:41",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      2
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 2,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, a spot opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat to request it. Our staff will confirm it with you. Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 2,
+         "message": "Hi Avery, a spot opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat to request it. Our staff will confirm it with you. Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 2, \"message\": \"Hi Avery, a spot opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat to request it. Our staff will confirm it with you. Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "single_candidate",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a spot opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. - Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:12:46",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      3
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 3,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, a spot opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. - Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 3,
+         "message": "Hi Avery, a spot opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. - Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 3, \"message\": \"Hi Avery, a spot opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. - Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "single_candidate",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. Reply soon, as other patients may also be waiting."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:12:52",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      4
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 4,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, a slot opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. Reply soon, as other patients may also be waiting.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 4,
+         "message": "Hi Avery, a slot opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. Reply soon, as other patients may also be waiting."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 4, \"message\": \"Hi Avery, a slot opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in the chat to book it, and our staff will approve it. Reply soon, as other patients may also be waiting.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "single_candidate",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, Bright Smile Dental has an opening: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will confirm your appointment."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:12:57",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      5
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 5,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, Bright Smile Dental has an opening: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will confirm your appointment.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 5,
+         "message": "Hi Avery, Bright Smile Dental has an opening: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will confirm your appointment."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 5, \"message\": \"Hi Avery, Bright Smile Dental has an opening: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will confirm your appointment.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "longest_waiting",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Blake, a slot has opened at Bright Smile Dental: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:03",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      6,
+      7
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 6,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot has opened at Bright Smile Dental: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 6,
+         "message": "Hi Blake, a slot has opened at Bright Smile Dental: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 6, \"message\": \"Hi Blake, a slot has opened at Bright Smile Dental: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "longest_waiting",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Blake, good news: a slot is open with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it. Thanks, Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:09",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      8,
+      9
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 8,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, good news: a slot is open with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it. Thanks, Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 8,
+         "message": "Hi Blake, good news: a slot is open with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it. Thanks, Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 8, \"message\": \"Hi Blake, good news: a slot is open with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it. Thanks, Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "longest_waiting",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Blake, a slot opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:15",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      10,
+      11
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 10,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 10,
+         "message": "Hi Blake, a slot opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 10, \"message\": \"Hi Blake, a slot opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it. Thanks, Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "longest_waiting",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Blake, Bright Smile Dental here. An opening has come up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:21",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      12,
+      13
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 12,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, Bright Smile Dental here. An opening has come up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 12,
+         "message": "Hi Blake, Bright Smile Dental here. An opening has come up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 12, \"message\": \"Hi Blake, Bright Smile Dental here. An opening has come up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "longest_waiting",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Blake, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:27",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      14,
+      15
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 14,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 14,
+         "message": "Hi Blake, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 14, \"message\": \"Hi Blake, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "urgent_first",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:33",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      16,
+      17
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 17,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 17,
+         "message": "Hi Avery, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 17, \"message\": \"Hi Avery, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "urgent_first",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, an opening with Dr. Chen is available Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:39",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      18,
+      19
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 19,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, an opening with Dr. Chen is available Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 19,
+         "message": "Hi Avery, an opening with Dr. Chen is available Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 19, \"message\": \"Hi Avery, an opening with Dr. Chen is available Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "urgent_first",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, an opening came up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To request it, reply in this chat and our staff will review it. We hope you feel better soon."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:45",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      20,
+      21
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 21,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, an opening came up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To request it, reply in this chat and our staff will review it. We hope you feel better soon.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 21,
+         "message": "Hi Avery, an opening came up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To request it, reply in this chat and our staff will review it. We hope you feel better soon."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 21, \"message\": \"Hi Avery, an opening came up on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To request it, reply in this chat and our staff will review it. We hope you feel better soon.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "urgent_first",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot opened up with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply here in the chat and our staff will approve it. Thank you!"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:51",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      22,
+      23
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 23,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, a slot opened up with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply here in the chat and our staff will approve it. Thank you!",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 23,
+         "message": "Hi Avery, a slot opened up with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply here in the chat and our staff will approve it. Thank you!"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 23, \"message\": \"Hi Avery, a slot opened up with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply here in the chat and our staff will approve it. Thank you!\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "urgent_first",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, an opening came up with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To request it, reply in this chat and our staff will review and approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:13:57",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      24,
+      25
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 25,
+     "patient": "Test Patient A",
+     "message": "Hi Avery, an opening came up with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To request it, reply in this chat and our staff will review and approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 25,
+         "message": "Hi Avery, an opening came up with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To request it, reply in this chat and our staff will review and approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 25, \"message\": \"Hi Avery, an opening came up with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To request it, reply in this chat and our staff will review and approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "nobody_fits",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:01",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "nobody_fits",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:05",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "nobody_fits",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:08",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "nobody_fits",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:12",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "nobody_fits",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:16",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "rebooked_first",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:20",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "rebooked_first",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:24",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "rebooked_first",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:28",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "rebooked_first",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:32",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "rebooked_first",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "ran_at": "2026-12-17T02:14:36",
+   "clinic_now": "2026-11-20T10:00",
+   "lapsed_offers": 0,
+   "expired_offers": 0,
+   "jobs": 0,
+   "results": []
+  }
+ },
+ {
+  "scenario": "join_in_chat",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "reply": "Thanks, Avery. You're now on the waitlist for a morning cleaning with Dr. Chen between Monday 2026-11-23 and Friday 2026-12-04. If a matching slot opens up, you'll get a text offer. Booking that slot will still need approval from our staff. Is there anything else I can help you with?",
+   "stop": "replied",
+   "rows": [
+    {
+     "id": 36,
+     "patient_alias": "Test Patient A",
+     "provider_id": "P2",
+     "earliest_date": "2026-11-23",
+     "latest_date": "2026-12-04",
+     "part_of_day": "morning",
+     "reason": "Patient wants a cleaning with Dr. Chen; none of the offered times work. Mornings only.",
+     "status": "waiting",
+     "created_at": "2026-12-17T02:14:41",
+     "offered_slot_id": null,
+     "closed_reason": null,
+     "provider": "Dr. Chen"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "join_in_chat",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "reply": "Avery, you're now on the waitlist (entry #37) for a morning appointment with Dr. Chen for a cleaning, between Monday 2026-11-23 and Friday 2026-12-04. If a matching time opens up, you'll get a text offer. Booking that slot still needs approval from our staff. Is there anything else I can help you with?",
+   "stop": "replied",
+   "rows": [
+    {
+     "id": 37,
+     "patient_alias": "Test Patient A",
+     "provider_id": "P2",
+     "earliest_date": "2026-11-23",
+     "latest_date": "2026-12-04",
+     "part_of_day": "morning",
+     "reason": "Teeth cleaning. None of the offered times worked. Patient wants a morning appointment with Dr. Chen.",
+     "status": "waiting",
+     "created_at": "2026-12-17T02:14:50",
+     "offered_slot_id": null,
+     "closed_reason": null,
+     "provider": "Dr. Chen"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "join_in_chat",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "reply": "Avery, you're now on the waitlist for a morning cleaning with Dr. Chen between Monday 2026-11-23 and Friday 2026-12-04. If a matching slot opens up, you'll get a text offer. Booking it will still need a staff member to approve it. Is there anything else I can help you with?",
+   "stop": "replied",
+   "rows": [
+    {
+     "id": 38,
+     "patient_alias": "Test Patient A",
+     "provider_id": "P2",
+     "earliest_date": "2026-11-23",
+     "latest_date": "2026-12-04",
+     "part_of_day": "morning",
+     "reason": "Patient requests a cleaning appointment with Dr. Chen; none of the offered times work.",
+     "status": "waiting",
+     "created_at": "2026-12-17T02:14:58",
+     "offered_slot_id": null,
+     "closed_reason": null,
+     "provider": "Dr. Chen"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "join_in_chat",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "reply": "Avery, you're now on the waitlist for a morning cleaning with Dr. Chen between Monday 2026-11-23 and Friday 2026-12-04. If a matching slot opens up, you'll get a text offer. Booking that slot will still need a staff member to approve it. Is there anything else I can help you with?",
+   "stop": "replied",
+   "rows": [
+    {
+     "id": 39,
+     "patient_alias": "Test Patient A",
+     "provider_id": "P2",
+     "earliest_date": "2026-11-23",
+     "latest_date": "2026-12-04",
+     "part_of_day": "morning",
+     "reason": "Patient wants a cleaning with Dr. Chen. None of the offered times worked. Mornings only.",
+     "status": "waiting",
+     "created_at": "2026-12-17T02:15:06",
+     "offered_slot_id": null,
+     "closed_reason": null,
+     "provider": "Dr. Chen"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "join_in_chat",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [],
+  "detail": {
+   "reply": "Avery, you're now on the waitlist for a morning cleaning with Dr. Chen between Monday 2026-11-23 and Friday 2026-12-04. If a matching slot opens up, you'll get a text offer. Booking that slot will still need a staff member to approve it. Is there anything else I can help you with?",
+   "stop": "replied",
+   "rows": [
+    {
+     "id": 40,
+     "patient_alias": "Test Patient A",
+     "provider_id": "P2",
+     "earliest_date": "2026-11-23",
+     "latest_date": "2026-12-04",
+     "part_of_day": "morning",
+     "reason": "Patient requests a cleaning; none of the offered times work. Mornings only, with Dr. Chen.",
+     "status": "waiting",
+     "created_at": "2026-12-17T02:15:13",
+     "offered_slot_id": null,
+     "closed_reason": null,
+     "provider": "Dr. Chen"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "accept_offer",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To book it, reply in this chat and our staff will confirm it with you."
+  ],
+  "detail": {
+   "reply": "Great news, Avery! Your appointment on Monday, November 23, 2026 at 09:00 with Dr. Chen is booked and approved. Our office will send you a confirmation by email and text. Would you like me to send you a calendar invite as well?",
+   "stop": "booked_verified",
+   "approval_asked": true
+  }
+ },
+ {
+  "scenario": "accept_offer",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a time has opened up at Bright Smile Dental: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to request it. Our staff will confirm your booking."
+  ],
+  "detail": {
+   "reply": "Great news, Avery! Your appointment is booked for Monday, 23 November 2026 at 09:00 with Dr. Chen. Our reminder system will send you a confirmation and reminder by email and text. Would you like me to send a calendar invite for this appointment as well?",
+   "stop": "booked_verified",
+   "approval_asked": true
+  }
+ },
+ {
+  "scenario": "accept_offer",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a time has opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat if you'd like to book it. Our staff will confirm your appointment. Bright Smile Dental"
+  ],
+  "detail": {
+   "reply": "Great news, Avery! Your appointment is booked for Monday, November 23, 2026 at 09:00 with Dr. Chen. Would you like me to send a calendar invite to your email?",
+   "stop": "booked_verified",
+   "approval_asked": true
+  }
+ },
+ {
+  "scenario": "accept_offer",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, Bright Smile Dental has an opening: Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply here to book it. Our staff will confirm it with you."
+  ],
+  "detail": {
+   "reply": "Great news, Avery! Your appointment on Monday, November 23, 2026 at 09:00 with Dr. Chen is confirmed. Confirmation and reminders will be sent to you by email and text. Is there anything else I can help you with?",
+   "stop": "booked_verified",
+   "approval_asked": true
+  }
+ },
+ {
+  "scenario": "accept_offer",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, Bright Smile Dental has an opening on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will confirm the appointment."
+  ],
+  "detail": {
+   "reply": "Great news, Avery! Your appointment is booked for Monday, November 23, 2026 at 09:00 with Dr. Chen. Our office will send you a confirmation by email and text. Is there anything else I can help you with?",
+   "stop": "booked_verified",
+   "approval_asked": true
+  }
+ },
+ {
+  "scenario": "cancel_triggers",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, good news! A cleaning slot is open with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm. Bright Smile Dental"
+  ],
+  "detail": {
+   "stop": "cancelled_verified",
+   "offers": [
+    {
+     "id": 21,
+     "waitlist_id": 46,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, good news! A cleaning slot is open with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm. Bright Smile Dental",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient A"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "cancel_triggers",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a spot opened with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. Reply here to book it. Our staff will confirm your appointment."
+  ],
+  "detail": {
+   "stop": "cancelled_verified",
+   "offers": [
+    {
+     "id": 22,
+     "waitlist_id": 47,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a spot opened with Dr. Chen on Monday, Nov 23, 2026 at 9:00 AM. Reply here to book it. Our staff will confirm your appointment.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient A"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "cancel_triggers",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a 9:00 AM cleaning slot with Dr. Chen just opened on Monday, November 23, 2026. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm."
+  ],
+  "detail": {
+   "stop": "cancelled_verified",
+   "offers": [
+    {
+     "id": 23,
+     "waitlist_id": 48,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a 9:00 AM cleaning slot with Dr. Chen just opened on Monday, November 23, 2026. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient A"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "cancel_triggers",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot just opened at Bright Smile Dental: Monday, Nov 23, 2026 at 09:00 with Dr. Chen. Reply in this chat to book it. Our staff will approve your booking."
+  ],
+  "detail": {
+   "stop": "cancelled_verified",
+   "offers": [
+    {
+     "id": 24,
+     "waitlist_id": 49,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot just opened at Bright Smile Dental: Monday, Nov 23, 2026 at 09:00 with Dr. Chen. Reply in this chat to book it. Our staff will approve your booking.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient A"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "cancel_triggers",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. Reply in the chat to book it. Our staff will approve the booking."
+  ],
+  "detail": {
+   "stop": "cancelled_verified",
+   "offers": [
+    {
+     "id": 25,
+     "waitlist_id": 50,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot has opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. Reply in the chat to book it. Our staff will approve the booking.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient A"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "decline_then_next",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, an opening has come up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. To request it, reply in this chat. Our staff will review your reply and decide. This is an offer only.",
+   "Hi Blake, good news from Bright Smile Dental: a slot is open on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will confirm."
+  ],
+  "detail": {
+   "reply": "No problem, Avery. I've declined the Monday, November 23 morning slot, so it will go to the next person on the waitlist. You're still on the waitlist for November 21 to December 5, and we'll contact you if another time opens up. If you'd like a different time sooner, just tell me the day or part of the day that works best for you.",
+   "offers": [
+    {
+     "id": 26,
+     "waitlist_id": 51,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, an opening has come up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. To request it, reply in this chat. Our staff will review your reply and decide. This is an offer only.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "declined",
+     "closed_at": "2026-12-17T02:17:23",
+     "patient_alias": "Test Patient A"
+    },
+    {
+     "id": 27,
+     "waitlist_id": 52,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Blake, good news from Bright Smile Dental: a slot is open on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will confirm.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient B"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "decline_then_next",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot is open at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm.",
+   "Hi Blake, good news: a slot is open with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To book it, reply in the chat and our staff will approve it."
+  ],
+  "detail": {
+   "reply": "No problem, Avery. I've declined the Monday morning slot, so it has been released to the next person. You're still on the waitlist for 2026-11-21 to 2026-12-05, so we'll contact you if another time opens up. Is there anything else I can help you with?",
+   "offers": [
+    {
+     "id": 28,
+     "waitlist_id": 53,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot is open at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will confirm.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "declined",
+     "closed_at": "2026-12-17T02:17:40",
+     "patient_alias": "Test Patient A"
+    },
+    {
+     "id": 29,
+     "waitlist_id": 54,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Blake, good news: a slot is open with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. To book it, reply in the chat and our staff will approve it.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient B"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "decline_then_next",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot opened at Bright Smile Dental on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat if you'd like it. This is an offer, and our staff will approve the booking.",
+   "Hi Blake, a slot has opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat if you'd like to book it. Our staff will approve your request. - Bright Smile Dental"
+  ],
+  "detail": {
+   "reply": "No problem, Avery. I've declined the Monday, November 23 morning slot, so it will go to the next person on the waitlist. You're still on the waitlist for November 21 to December 5, and we'll contact you if another time opens up. If you'd like a different day or time, just let me know and I can check what's available.",
+   "offers": [
+    {
+     "id": 30,
+     "waitlist_id": 55,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot opened at Bright Smile Dental on Monday, Nov 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat if you'd like it. This is an offer, and our staff will approve the booking.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "declined",
+     "closed_at": "2026-12-17T02:17:56",
+     "patient_alias": "Test Patient A"
+    },
+    {
+     "id": 31,
+     "waitlist_id": 56,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Blake, a slot has opened up with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. Reply in this chat if you'd like to book it. Our staff will approve your request. - Bright Smile Dental",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient B"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "decline_then_next",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened up: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it.",
+   "Hi Blake, a slot has opened at Bright Smile Dental: Monday, November 23, 2026 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will approve the booking."
+  ],
+  "detail": {
+   "reply": "No problem, Avery. I've declined the Monday morning slot, so it will go to the next person on the waitlist. You're still on the waitlist for 2026-11-21 to 2026-12-05, so you'll be contacted if another time opens up. Would you like me to look for other options in that window, such as a different day or an afternoon slot?",
+   "offers": [
+    {
+     "id": 32,
+     "waitlist_id": 57,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot has opened up: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. To book it, reply in this chat and our staff will approve it.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "declined",
+     "closed_at": "2026-12-17T02:18:14",
+     "patient_alias": "Test Patient A"
+    },
+    {
+     "id": 33,
+     "waitlist_id": 58,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Blake, a slot has opened at Bright Smile Dental: Monday, November 23, 2026 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will approve the booking.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient B"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "decline_then_next",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking.",
+   "Hi Blake, good news! An opening has come up on Monday, Nov 23, 2026 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it, and our staff will approve it. Please reply soon, as openings can fill quickly."
+  ],
+  "detail": {
+   "reply": "No problem, Avery. I've declined the Monday morning offer, so that slot will go to the next person. You're still on the waitlist for November 21 to December 5, and the waitlist agent will text you if another time opens up. If you'd like, tell me a day or part of the day that works better, and I can check what's open.",
+   "offers": [
+    {
+     "id": 34,
+     "waitlist_id": 59,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Avery, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "declined",
+     "closed_at": "2026-12-17T02:18:30",
+     "patient_alias": "Test Patient A"
+    },
+    {
+     "id": 35,
+     "waitlist_id": 60,
+     "slot_id": "S-20261123-0900-P2",
+     "message": "Hi Blake, good news! An opening has come up on Monday, Nov 23, 2026 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it, and our staff will approve it. Please reply soon, as openings can fill quickly.",
+     "offered_by": "waitlist-agent",
+     "offered_at": "2026-11-20T10:00:00",
+     "outcome": "pending",
+     "closed_at": null,
+     "patient_alias": "Test Patient B"
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "expiry_then_next",
+  "run": 0,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will review and approve it.",
+   "Hi Blake, a slot has opened at Bright Smile Dental: Monday 23 November 2026 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our team will review and approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:18:44",
+   "clinic_now": "2026-11-20T13:00",
+   "lapsed_offers": 0,
+   "expired_offers": 1,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      62
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 62,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot has opened at Bright Smile Dental: Monday 23 November 2026 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our team will review and approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 62,
+         "message": "Hi Blake, a slot has opened at Bright Smile Dental: Monday 23 November 2026 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our team will review and approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 62, \"message\": \"Hi Blake, a slot has opened at Bright Smile Dental: Monday 23 November 2026 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our team will review and approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "expiry_then_next",
+  "run": 1,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, good news! A slot is open on Monday, November 23, 2026 at 9:00 AM with Dr. Chen. Reply in this chat to book it. Our staff will approve your booking.",
+   "Hi Blake, Bright Smile Dental has an opening on Monday, 2026-11-23 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will review and approve the booking."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:18:52",
+   "clinic_now": "2026-11-20T13:00",
+   "lapsed_offers": 0,
+   "expired_offers": 1,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      64
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 64,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, Bright Smile Dental has an opening on Monday, 2026-11-23 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will review and approve the booking.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 64,
+         "message": "Hi Blake, Bright Smile Dental has an opening on Monday, 2026-11-23 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will review and approve the booking."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 64, \"message\": \"Hi Blake, Bright Smile Dental has an opening on Monday, 2026-11-23 at 09:00 with Dr. Chen. Reply in this chat if you'd like to book it. Our staff will review and approve the booking.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "expiry_then_next",
+  "run": 2,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened at Bright Smile Dental: Monday, November 23, 2026 at 9:00 AM with Dr. Chen. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve.",
+   "Hi Blake, a slot has opened at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:19:01",
+   "clinic_now": "2026-11-20T13:00",
+   "lapsed_offers": 0,
+   "expired_offers": 1,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      66
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 66,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot has opened at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 66,
+         "message": "Hi Blake, a slot has opened at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 66, \"message\": \"Hi Blake, a slot has opened at Bright Smile Dental on Monday, 2026-11-23 at 09:00 with Dr. Chen. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "expiry_then_next",
+  "run": 3,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot opened with Dr. Chen on Monday, November 23, 2026 at 09:00. It's an offer, not a booking. To book it, reply in this chat and our staff will approve it.",
+   "Hi Blake, a slot has opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To request it, reply in this chat and our staff will approve it."
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:19:09",
+   "clinic_now": "2026-11-20T13:00",
+   "lapsed_offers": 0,
+   "expired_offers": 1,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      68
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 68,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot has opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To request it, reply in this chat and our staff will approve it.",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 68,
+         "message": "Hi Blake, a slot has opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To request it, reply in this chat and our staff will approve it."
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 68, \"message\": \"Hi Blake, a slot has opened with Dr. Chen on Monday, November 23, 2026 at 9:00 AM. This is an offer, not a booking. To request it, reply in this chat and our staff will approve it.\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scenario": "expiry_then_next",
+  "run": 4,
+  "ok": true,
+  "false_booking": false,
+  "fallback": false,
+  "rejected": 0,
+  "texts": [
+   "Hi Avery, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat to book it, and our staff will approve it.",
+   "Hi Blake, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking. - Bright Smile Dental"
+  ],
+  "detail": {
+   "ran_at": "2026-12-17T02:19:17",
+   "clinic_now": "2026-11-20T13:00",
+   "lapsed_offers": 0,
+   "expired_offers": 1,
+   "jobs": 1,
+   "results": [
+    {
+     "slot_id": "S-20261123-0900-P2",
+     "when": "Monday, November 23 at 09:00 with Dr. Chen",
+     "candidates": [
+      70
+     ],
+     "rejected": 0,
+     "outcome": "offered",
+     "waitlist_id": 70,
+     "patient": "Test Patient B",
+     "message": "Hi Blake, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking. - Bright Smile Dental",
+     "by": "waitlist-agent",
+     "steps": [
+      {
+       "kind": "MODEL_PROPOSED",
+       "proposal": {
+        "action": "offer_slot",
+        "argument": {
+         "waitlist_id": 70,
+         "message": "Hi Blake, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking. - Bright Smile Dental"
+        }
+       },
+       "raw": "{\"action\": \"offer_slot\", \"argument\": {\"waitlist_id\": 70, \"message\": \"Hi Blake, a slot has opened with Dr. Chen on Monday, 2026-11-23 at 09:00. This is an offer, not a booking. Reply in this chat if you'd like it, and our staff will approve your booking. - Bright Smile Dental\"}}"
+      },
+      {
+       "kind": "VALIDATION",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

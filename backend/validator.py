@@ -83,6 +83,32 @@ ACTIONS = {
         "description": "Email the patient a calendar invite (.ics) for one of their booked appointments "
                        "(appointment_id from list_my_appointments). Email is a simulated outbox in this demo.",
     },
+    "join_waitlist": {
+        "required": {"reason": str},
+        "optional": {"provider": str, "earliest_date": str, "latest_date": str, "part_of_day": str},
+        "description": "Put the patient on the waitlist when none of the open times work for them. Give the window they "
+                       "can come in (earliest_date/latest_date YYYY-MM-DD; default: the next two weeks), a dentist if they "
+                       "want one, and part_of_day if they said morning/afternoon. When a slot frees up, the waitlist agent "
+                       "texts them; booking it still needs staff approval.",
+    },
+    "decline_offer": {
+        "required": {},
+        "optional": {"reason": str},
+        "description": "The patient does not want the waitlist slot they were offered (see WAITLIST OFFER). They stay "
+                       "on the waitlist; the slot goes to the next person right away.",
+    },
+    # Waitlist agent only (background). Python picks the freed slot and the matching candidates.
+    "offer_slot": {
+        "required": {"waitlist_id": (int, str), "message": str},
+        "optional": {},
+        "description": "Text the freed slot to ONE waitlisted candidate (waitlist_id from the JOB). Say it is an offer, "
+                       "not a booking: they reply in the chat to book it, and staff approve.",
+    },
+    "skip": {
+        "required": {"reason": str},
+        "optional": {},
+        "description": "Offer this slot to no one (e.g. no candidate fits). Give the reason.",
+    },
     # Reminder agent only. Python fills in the recipient from the patient record; the model never chooses it.
     "send_email": {
         "required": {"subject": str, "message": str},
@@ -115,9 +141,10 @@ ACTIONS = {
 AGENT_ACTIONS = {
     "scheduling": ["list_openings", "find_next_openings", "check_availability", "list_my_appointments",
                    "get_my_history", "register_patient", "verify_insurance", "send_calendar_invite",
-                   "book_appointment", "cancel_appointment", "reschedule_appointment", "transfer", "reply"],
+                   "book_appointment", "cancel_appointment", "reschedule_appointment", "join_waitlist", "decline_offer", "transfer", "reply"],
     "faq": ["get_office_info", "get_my_history", "verify_insurance", "transfer", "reply"],
     "reminders": ["send_email", "send_sms", "finish"],   # background agent: no chat, no schedule changes
+    "waitlist": ["offer_slot", "skip"],                  # background agent: offers freed slots, never books
 }
 CHAT_AGENTS = ("scheduling", "faq")   # the agents a chat can be transferred to
 
@@ -199,6 +226,25 @@ def validate(proposal: dict, today: date, conn=None, agent: str | None = None) -
                     errors.append(f"check 'date_not_past': {arg['date']} is before today ({today}).")
             except ValueError:
                 errors.append(f"check 'date_real': {arg['date']} is not a real calendar date.")
+    for key in ("earliest_date", "latest_date"):
+        if key in arg and arg[key] is not None:
+            if not DATE_RE.match(arg[key]):
+                errors.append(f"check 'date_format': {key} must be YYYY-MM-DD.")
+            else:
+                try:
+                    if date.fromisoformat(arg[key]) < today:
+                        errors.append(f"check 'date_not_past': {key} {arg[key]} is before today ({today}).")
+                except ValueError:
+                    errors.append(f"check 'date_real': {arg[key]} is not a real calendar date.")
+    if (not errors and arg.get("earliest_date") and arg.get("latest_date")
+            and arg["latest_date"] < arg["earliest_date"]):
+        errors.append("check 'date_window': latest_date is before earliest_date.")
+    if "waitlist_id" in arg and not re.fullmatch(r"[0-9]{1,12}", str(arg["waitlist_id"]).strip()):
+        errors.append("check 'waitlist_id': use the numeric waitlist_id from the JOB.")
+    if action in ("offer_slot", "skip") and not str(arg.get("message", arg.get("reason", ""))).strip():
+        errors.append("check 'message_nonempty': the text is empty.")
+    if action == "offer_slot" and len(arg["message"]) > 300:
+        errors.append("check 'sms_length': keep the text under 300 characters.")
     if "time" in arg and not TIME_RE.match(arg["time"]):
         errors.append("check 'time_format': time must be HH:MM in 24-hour format, e.g. 14:30.")
     if arg.get("part_of_day") not in (None, "morning", "afternoon"):

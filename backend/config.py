@@ -47,6 +47,7 @@ INSURANCE_CHECK_DELAY = float(os.environ.get("INSURANCE_CHECK_DELAY", "1.5"))
 # (e.g. a local Mailpit on port 1025); SMS is always simulated. Calendar invites (.ics) are real files.
 REMINDERS_ENABLED = os.environ.get("REMINDERS_ENABLED", "1").lower() not in ("0", "false", "no", "")
 REMINDER_INTERVAL_SECONDS = float(os.environ.get("REMINDER_INTERVAL_SECONDS", "60"))
+WAITLIST_OFFER_HOURS = float(os.environ.get("WAITLIST_OFFER_HOURS", "2"))   # unanswered offers lapse, next patient
 REMINDER_WINDOW_HOURS = float(os.environ.get("REMINDER_WINDOW_HOURS", "48"))
 SMTP_HOST = os.environ.get("SMTP_HOST", "")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "1025"))

@@ -8,8 +8,49 @@ sends confirmations and reminders (email with a real calendar invite, text) with
 every proposal, runs the tools, and nothing changes until a **staff member** approves it on the dashboard.
 All data is fictional: patients are aliases like `Test Patient A` with made-up profiles.
 
-**At a glance:** 3 agents + a router · 17 actions (scheduling 13, FAQ 5, reminders 3) · every change needs a human · 277 automated tests ·
-real-model scenario eval, router eval, adversarial edge battery and logged demos, all graded from the database.
+**At a glance:** 4 agents + a router · 21 actions (scheduling 15, FAQ 5, reminders 3, waitlist 2) · every change needs a human ·
+301 automated tests · real-model scenario eval, router eval, waitlist eval, tool-choice experiment, adversarial edge battery
+and logged demos, all graded from the database.
+
+## Final project: what is new beyond the mini-project
+
+Report: [docs/Final_Report.pdf](docs/Final_Report.pdf) (built by `docs/build_final_report.py`).
+
+1. **Waitlist agent** ([backend/waitlist.py](backend/waitlist.py)), a fourth agent. When no open time works, the scheduling
+   agent puts the patient on the waitlist (`join_waitlist`: dentist, date window, morning/afternoon). When a cancellation
+   frees a slot, the waitlist agent runs **at once** (event-driven: a verified cancellation calls `tools.slot_freed()`,
+   which wakes the background worker; the 60-second tick is only a backup). Python finds the patients the slot fits;
+   the agent decides **who** gets the offer (longest wait, unless someone reports pain) and writes the text; Python checks
+   it (right date, time and dentist, never "booked"). The loop continues until the slot is filled:
+   cancel → offer → patient declines (`decline_offer`) or does not answer in `WAITLIST_OFFER_HOURS` (default 2)
+   → next patient → … → accepted → **staff approve** → booked and verified. An offer is never a booking.
+2. **Tool-choice experiment** ([eval/tool_choice_eval.py](eval/tool_choice_eval.py)): does the agent pick the right
+   first tool, and what helps? 67 labelled messages, including near-duplicate wording that pulls toward the wrong one of
+   the three look-alike slot tools. Four setups on two models: model alone, + the Python rule check, + a decision model
+   (Jev) reviewing every tool choice, and the three slot tools merged into one.
+
+| Tool-choice setup (correct first tool + key arguments) | Claude Haiku 5.5 (5 runs) | qwen3:1.7b local (3 runs) |
+|---|---|---|
+| Model alone | **99%** | 47% |
+| + Python rule check (`use_named_date`) | 98% (never fired) | **62%** (fired 54×, fixed 28, 0 false alarms) |
+| + decision model reviews each choice | 97% (5 catches, 55 false alarms, 4× slower) | 54% (80 catches, only 15 fixed) |
+| Three slot tools merged into one | 99% | 57% (right tool 84%, but wrong dates) |
+
+Finding: with a strong model, extra checking only adds false alarms and latency. With a weak model, the cheap
+deterministic rule helps most; the decision model *spots* mistakes well (91% right on its own) but a weak model rarely
+fixes them when told. Merging look-alike tools removes tool confusion but moves the errors into the arguments.
+Results: `eval/results/toolchoice_*`, waitlist eval: `eval/results/waitlist_*`.
+
+| Waitlist eval (Claude Haiku 5.5, real database, 5 runs each) | Success |
+|---|---|
+| single candidate offered, nothing booked · longest-waiting first · patient in pain first | 15/15 |
+| nobody fits → no offer · slot rebooked first → no offer · join the waitlist in the chat | 15/15 |
+| accept in chat → staff approval → booked, verified, wait closed | 5/5 |
+| a patient **cancels in the chat** → waitlist agent runs at once → waiting patient offered | 5/5 |
+| offered patient **declines** in the chat → next patient offered at once | 5/5 |
+| offer **unanswered** for 3 hours → expires → next patient offered | 5/5 |
+| **Overall** | **50/50, 0 false bookings, 0 fallbacks** |
+
 
 ## Quick start
 
@@ -231,7 +272,10 @@ Terminal alternative: `.venv/bin/python -m backend.cli --reset-db` (type `y` / `
 ## Testing and evaluation
 
 ```bash
-.venv/bin/python -m pytest -q                                   # 277 deterministic tests (scripted fake model, private schema, ~7 min on Supabase)
+.venv/bin/python -m pytest -q                                   # 301 deterministic tests (scripted fake model, private schema, ~10 min on Supabase)
+.venv/bin/python -m eval.waitlist_eval --runs 5                 # final project: waitlist agent, 10 scenarios × 5 runs, DB-graded
+.venv/bin/python -m eval.tool_choice_eval --repeats 5           # final project: tool-choice experiment (no database needed)
+.venv/bin/python -m eval.tool_choice_eval --provider ollama --model qwen3:1.7b --repeats 3
 .venv/bin/python -m eval.run_eval --runs 5                      # real model, 16 scenarios × 5 runs
 .venv/bin/python -m eval.edge_battery                           # real model, 28 adversarial cases + 5 safety invariants
 .venv/bin/python -m eval.demo_workflow                          # logged 30-message demo incl. the reminder agent
@@ -341,7 +385,8 @@ so new wording may still expose failures.
 ```
 backend/
   agent.py        router, scheduling + FAQ agents, approval gate, guards, run records
-  reminders.py    background reminder agent (worker thread, due jobs, checks, fallback)
+  reminders.py    background reminder agent (worker thread, due jobs, checks, fallback); also runs the waitlist agent
+  waitlist.py     background waitlist agent (freed slots, candidates, offer checks, decline/expiry loop, fallback)
   notify.py       email / SMS outbox, real SMTP for allowlisted addresses, .ics calendar invites
   auth.py         Supabase Auth sign-in, roles, fictional aliases
   tools.py        deterministic tools over the database
@@ -356,7 +401,7 @@ frontend/         Next.js + TypeScript + Tailwind UI
   app/page.tsx    patient chat, patient record, messages, appointments (via RLS when signed in), schedule
   app/staff/      staff dashboard: pending queue, approve/deny, reminder-agent log, audit history
   components/     Trace, ApprovalCard, ScheduleGrid, ModelPicker, Login, useAuth
-eval/             scenario eval, decider eval, edge battery, logged demo
+eval/             scenario eval, decider eval, edge battery, logged demo, waitlist eval, tool-choice experiment
 tests/            pytest suite
 evidence/         JSON run records, demo logs, edge-battery reports (real contacts are redacted)
 ```
@@ -374,3 +419,7 @@ evidence/         JSON run records, demo logs, edge-battery reports (real contac
 - Conversations live in server memory; after a restart staff can still decide queued requests, but the chat starts fresh.
 - Small local models make more formatting mistakes; the validator catches them but runs take more steps.
 - Eval sample sizes are small; see each results file for the caveat.
+- Waitlist offers are simulated texts; "no answer" is measured on the clinic clock, and the staff dashboard shows the
+  waitlist only through the API (`/api/staff/waitlist`), not yet in the UI.
+- The tool-choice experiment grades the FIRST action of one agent on author-written labels; it does not exercise the
+  router or later steps.

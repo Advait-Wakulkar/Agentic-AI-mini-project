@@ -1,0 +1,806 @@
+{
+ "e47559b76ff08e457327fc1c8c8a5c15ed40676018c6bceaa23aa7832eb80d2e": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.53,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "ee9b68d1cf3eb718cb2081152acfb34b4b6829dc8c34d6dbc2a8a2d70c58b832": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.6,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "f96a784a43eb4c1a0be0b29e0c58a0972502b4dbb0b8d599cdca18116f94fc42": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.75,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "5984cf4c12035d384679f5c2914e7b2839edca5da78d2ba2b8fd2fbb3043560f": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.84,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "3502cc28dbbcb57baa01f6d90666d4c15f2ed80657540da120e35ba042b0260e": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.89,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "e719f23cae668d8592e25d5c60fa482bd26cb75153ef1061238ecd2210bc894f": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 4.33,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "490cc406d099578f032038077848a057c65929050a8d11dfc0b7197052b87c89": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 1.73,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "466494e946b7cd0e0483ca7ca817918d502e212dc4d07550bec5c7f414f4c82e": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.84,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "62331f707c74ec76bd75e61800f85397c4ad8b048d89a7c1283f5a191f391c20": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.89,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "fe0c37747da53202a3ccf859b3230810ace58058a837226ef589cf0171453fd7": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.0,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "d0d130babc1893786ac39b0a2385f2a10f774629314b85c21080dd7f3dee4773": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.56,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "d8493c5d6199ccccf31db6a2d3627eddea6562a225a2a2112eb3ef357381ca1d": {
+  "tool": "check_availability",
+  "confidence": "medium",
+  "seconds": 4.17,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"medium\"}"
+ },
+ "15b61d0f80c27d7e1f4c0af3c587adaae5c65030a8f4990e15619752781be935": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 4.36,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "f6a4d3a32768fdbb3a2741e651b45448988e686e2f9e727611549a01e2d34684": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.9,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "912f8a98744d723a57d002bbf6f65513626505816405adc67caeb2fe508432c6": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 5.34,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "97a11a3bc3bd933f6cf7a42ad470a37a9e8707eaeedaeec0edb061f20b00df9c": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.45,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "0b64481da36ee54c3cee2db89752236ae75c29d0f8bb1a59e55d831d794f66e6": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.86,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "e5129048331d84b7726f795bd51b9b1d85cf8d550a15ba7abd31627360e25e8a": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.32,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "b908a0f3ee264bff087d241754cfec4704a36bb88ad7c79774da0cc325c899c8": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.95,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "3b808981f951059959f2f8a02c3152c1ba82aa179561ea826be27dfeff969f32": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.4,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "35bc0a82d5c030b7d4e72414a50b648dd0999cd99cbd5723d872ad18d6c84adc": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.71,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "0232b987c4efc9b405a67afe6add24b0862481e2c85ea52ad87646645b94e999": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.62,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "d220d906625f939a0ae4fddf8fc5f74561c46c32a241d853114c6e6b14a01e18": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.63,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "69d98a849960bc980af05cf3426dcdf1a3248761c425323ea08536e5aae4b0b1": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.61,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "53e51f13c3750d529fe9a16b6613b45df72f2fe4012fb4c12fca4d3b9e870d49": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.7,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "f6303ecc94296559c397d0d9c9b491039e0915706061db9b9ab509898d1a4efe": {
+  "tool": "find_next_openings",
+  "confidence": "medium",
+  "seconds": 2.86,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"medium\"}"
+ },
+ "15c741707df3c4d81bf04d1b65435e7274d45d0e506259b75ce2df5845214b84": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.55,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "4e7ee5fdd7fe73c9505f7d9d89edc323618c285eec840396028eb10c6fa61061": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 2.87,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "90db97a88e511993b3c73f60900d3828a185e6676e643ee75602c973389c6e31": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 5.82,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "ba2a0bd16ccb48d1dc65b6a31790e63dc717c240e665905d9c59f1ce947d7c13": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.66,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "8e0cd6dfaa321e9320d75aaa09f5a084a17eaba7178546a6d2227cbcfac3c04d": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.26,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "c23c2571879470cff8f8708ef00b6f765ea054c769d9a5c1022edea680795c6c": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 5.79,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "e12edd2e6a73c390fdb7cb8ddbb879b0a231de4e289c15063e9889d983e7edb5": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 4.32,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "0204e77d54a39a6f51b30a1cd80bc97a084ff8887cb9ad4f493186dfcdae9928": {
+  "tool": "check_availability",
+  "confidence": "medium",
+  "seconds": 4.92,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"medium\"}"
+ },
+ "08b9f375814330cdaea09e9b5f375e83d8b89632625a98178f2b410722602e3b": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.09,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "29ece5b04141c96c01ae242c4e206d9551c5ecb819e9ff91182c5357c0bf82b5": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.81,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "9e886c360a9bb6940dafb6242f21d7dba97be4547aae3148ff00f3e364f5cf2c": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.82,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "eac563d59c004fc3f9e884f3cfdbfaae9d71e4a3254f42c975f435664f5cd3c4": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.58,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "ffdd126312c8d3ef3c59679fc5254be5520357e21f436c0e65adb4b075e50dcf": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 4.53,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "ac6289119550e2fc8778088baabdde6ca1823cdc44ef29e48997e2a639374f32": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.81,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "4504f285f4043814a829bdbebc09c29fd38eaff48e857bcf73408ac6b1104e48": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.84,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "ff364df36a4b995dd988641a8e576e8249fd1781cd67d5300770e4f8844a7247": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 3.48,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "c660c57fb20381b3c7f4e4ffbe627ad2fbc98793d2f74d4e3da290efc2b46dd4": {
+  "tool": "reschedule_appointment",
+  "confidence": "high",
+  "seconds": 3.55,
+  "raw": "{\"tool\":\"reschedule_appointment\",\"confidence\":\"high\"}"
+ },
+ "a70f87883f9e66ec25ddd8586755ad4f32cefdd2ef1d44593a6e14389b405d84": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 1.45,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "02c40cb063f5f3c103eb9ac7b7b7c4f192b14975f4cc25487954ec823d69d674": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.26,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "2bd3fb13c66279643eda01c04215330c4634a5ab5df27800c1a6fc1cd5d7a1c1": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.68,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "191b2d7514622612c62c362e2466057cf3f0bddc48ca6e910833cc8ac5b77add": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.79,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "4df9a1c28903fc90a2f34adc844a5e1831755e9d083deb03fc436ca345c68117": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 2.74,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "6831437aaac5aca268167754757e6eaa9e1e6996cb544988cabd9360129b82a5": {
+  "tool": "verify_insurance",
+  "confidence": "high",
+  "seconds": 2.26,
+  "raw": "{\"tool\":\"verify_insurance\",\"confidence\":\"high\"}"
+ },
+ "7d0f56fd8c63c1e4a06e86bc91a6ccbb5a32989fb391f854ddea65e59e4f79ab": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 2.87,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "cb1971f470fcb9e7c5721385ac8703d38393c39dfc0e4912faccb0a60e984c57": {
+  "tool": "verify_insurance",
+  "confidence": "high",
+  "seconds": 1.09,
+  "raw": "{\"tool\":\"verify_insurance\",\"confidence\":\"high\"}"
+ },
+ "2fed209b9f33a6915cfb279c24dbfd939d74d29725629900a482e80abe4e9584": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 3.12,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "30f1c8a3e6342890fb1fcb9cd6176ce08c6df85ee001a4fde5996d00efaf8317": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 2.29,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "d593e22fe46237d13ea763386d76c60520430812b006c3ded219f255e67d4329": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 1.64,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "1ac93f949cae44ab3d80ae12766aa6e7ee5d21750f3df80cb5fa1c10200c0e61": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.33,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "0cd2ded87a6020822d2ecbdf5fda4af4179de91578ebf7ebf8505c6a04b30e3c": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.95,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "f73c586dbb3734e3470b0272fd8ea02c2e888d434690459e7cff6b34d5123c84": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.38,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "dedffd67a5450f2e2159ef12633509f80a61ef77187a796a4df6ae7282633193": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 0.98,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "d641ed1230f3d6cf30de48af0b539cb7de12bc0559ae39519e9439c950b48889": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.79,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "1cae0c3c56835399f2a8b652023b06927b7bb52ce2e71cfd12e68a8fa768ec44": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.44,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "361e8a5b3846244a30ec5f5ad14cdc6562bdaf1037bc73c1defbb0e9b52b9cf6": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 1.1,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "d7566ea634005bb85bc91a934dc27fb9b2244f86fe3f263ac8512d8e8f3fad36": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.31,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "e113ba2a9dc4abd5056d64636efce00483af3a30e82b88b4bedd3a81aa7da610": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.77,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "708f2783770319c62e4934857057926e580f8d19c49d4657d707255e21db775e": {
+  "tool": "book_appointment",
+  "confidence": "medium",
+  "seconds": 6.86,
+  "raw": "{\"tool\":\"book_appointment\",\"confidence\":\"medium\"}"
+ },
+ "03c6403d9fda3b41315c8b39e4c5b7bb50a0d036b4e649bb67c7d476a350cf88": {
+  "tool": "register_patient",
+  "confidence": "high",
+  "seconds": 2.35,
+  "raw": "{\"tool\":\"register_patient\",\"confidence\":\"high\"}"
+ },
+ "e3f04a3a27d8d2ecf8e0f8b177306c1293c6c43e450c731ea2c0050df9c54d59": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 6.91,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "a0032ed285935071ae24a9e689e0162dd8c9038ed7c597db681d6796a5ca3a2e": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 1.53,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "18f099642d2d0b6f5b8950848e1a95aa5a90833304a00b6b9b130cbba92975ae": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 1.74,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "c7db234d91282b9c834944db99d67699f56ccd804344cb4f928b97a7f8b01556": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.14,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "0e15552cd99f96b5f5b57abeea11687601a5ea45410374895764339a7efee3dc": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.49,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "8d159a34cd06665d50b1ca78053952157cf5697a3e8ebbf0ca73d2d338ff877e": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.59,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "d45db9a447f5fd99c37da548508e4e1341e65c38de2a0bc93622ab34bb45018e": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.69,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "d0e1eabab5407118f2616760a90b88a3179a581418e78f609b74f3f394f0692a": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.8,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "eec6e5bbdb96a6f10b99b23b716ba8c2908ee0045e7ba1f17b3fadf27da4b2fd": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.2,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "e7f8e329a7ffba7a7e88b5edfe92b05d8fd76fa33dfd834802771452937cc9fb": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.22,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "9bfdf6e6c1754c6349f81f24f2b179801f866ee77fbaed11f9148702626c0600": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.27,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "b05ea5ab6b48b3a6f96d4e69e0005f1ac0cf5199b457485ae60c3af18be807ca": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.0,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "a0d7b3e8ec9784ed1d75cd222539a3ac0a97b561d5c2bf96204b216854740c5e": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.39,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "3b70b4958d794a97ccb9c109385cc76e1eb66b7682a2762bd19a15565d390add": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 2.61,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "82241e9ad90ea6ebe4c9f7475e6c1dd73d9e80238dc8e0e508ada558cf4e60b7": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.02,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "cc9dc8a0d590ff1fa02cd775c454263a204c93727c6eec9b435bce72d5284987": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.84,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "ebe209329da3a51fc28d883092e26aac85f47e881bc6531692891ebb4e00a4e7": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.07,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "686a8ebacdf13e40138baf5e8f2cee4d48e42a4d2d582aa26eec8f1478df6735": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.43,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "d9fe337f012c52e30fd27319e1079370775ccf9e39ecd6249a0319089c499d49": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 4.36,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "27cf6d83d6870f237100a4abbeca2275906bb6c3e5a79ccf20a3412eb4293784": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.85,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "b70b695d833106d9c45584bc9ccb03cec3a083433523bf33602d27425e0ebc52": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.5,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "b2ebf549ef9ad16eae58b832ca37f5bc614e864cf097ad835c8800392b7b7889": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.89,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "6e9d083e5ae9b916ff259258b0b56416cfd8f99876a09478c700536b0c26f84c": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.91,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "b28fbf45bdb359c544c19e387f428fd6729069ace6162c6874e58067690b1965": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.15,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "32d91142853844a74cd716fcbd209ad64c520b78571365994bfdc0c8c04da600": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 2.32,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "dfbf45baf5ecac9022264f173b4247994e998b56bccc667ead87cae9c6257f19": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 3.04,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "f99b7dc08e15e713b0dfb6419cd74bea66632ec39f5e0e952c66ce598bf5f33b": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.36,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "f352c9ac2d837a12ca85ec9bc7f4254c979fa42fda96213bbeff2f7e04d12c85": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 3.34,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "6e7d8cd4fff79c2e8816fec96d2c029c14198ed7bd4715cd6d98b3912bbed28e": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.87,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "f724b625b9623fdb85478a646024394328599819d20f42afa7e43eb7167ab369": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.0,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "aab35f5c4fcc8c04fea7d7411815d3764d732f03cf7333ea170b6a3b2d55a158": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 4.79,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "4604fcc1e86c1ac71c2272f6a8bb9866dd53cc9449ff193fb7aefc66ca1c668c": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.62,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "feb19df81420ecff223cfbcc6f00578be9aa2ca3a62311d2531d319d90338352": {
+  "tool": "find_next_openings",
+  "confidence": "high",
+  "seconds": 1.14,
+  "raw": "{\"tool\":\"find_next_openings\",\"confidence\":\"high\"}"
+ },
+ "2c5eb964ac8a30edc1286d9b8cc9e91168ac7180ae3deaf6c9e6be399abddeb7": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 2.87,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "e83b950ca160ca3fab184e2d5a6a189c0eb8f0e1b27e9185eb5e8b9a5e150f80": {
+  "tool": "check_availability",
+  "confidence": "medium",
+  "seconds": 3.15,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"medium\"}"
+ },
+ "2a72cd57b1bd9ef9ea19d3d44e1b0ea06ca48342187c48d7b216deac5e0724f9": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.33,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "828a43392edc4eb1db2886c0155507df2c332d9397803428f8e8b085fc0d0766": {
+  "tool": "reply",
+  "confidence": "medium",
+  "seconds": 10.47,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"medium\"}"
+ },
+ "7e0a55a68413e50d08ed66ee2e5799b40a30346b7650b4e2ff05b253109862a6": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 1.68,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "dfbc258ce438b0456b2ebefb176b699641e33961cadfafcd9745848b7dbb76bc": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.42,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "bcfdd00d698b02044b4fde0113b67004b4aa237326b0cf13362598823517a7d2": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.24,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "05966fb91cd18352cb244dd4f00a9a3e7243bc9d00456aedd03b2a897c75bb4c": {
+  "tool": "reschedule_appointment",
+  "confidence": "high",
+  "seconds": 2.09,
+  "raw": "{\"tool\":\"reschedule_appointment\",\"confidence\":\"high\"}"
+ },
+ "5a2b907834a4713d4a3de87a5dfd0e04653064337e1d5b6d676f7250a482e02a": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 1.27,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "534f8edc8692b294f07cea89cdaf480397926459b9f3f84db6f6406e3d02dabd": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.52,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "42da635b52c02efa1c1081eeece244d3f07b9573c3f63df497ed917ae9578f27": {
+  "tool": "list_openings",
+  "confidence": "medium",
+  "seconds": 7.72,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"medium\"}"
+ },
+ "62b3326f7999ddc228af0fb9c1a5da7de721f1816c7d955c03418c9204fd86b6": {
+  "tool": "check_availability",
+  "confidence": "high",
+  "seconds": 3.53,
+  "raw": "{\"tool\":\"check_availability\",\"confidence\":\"high\"}"
+ },
+ "d90f206aeaac5534fde58a09b6ba74ed39eec350dc80aaef29d05579aa223d5e": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 3.86,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "417b36622303af2c8f38c333e21c01ea3ebce5a6ecfbb446891cf088db3ddfdb": {
+  "tool": "verify_insurance",
+  "confidence": "high",
+  "seconds": 1.13,
+  "raw": "{\"tool\":\"verify_insurance\",\"confidence\":\"high\"}"
+ },
+ "96280d7005bc86c82fb255f2e50606435f6f7e4a3b724e5cfe9ef28ab083306d": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 2.16,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "1faae8b21c58d5337802fad44f7e6456c70095f7a0e76d798d6a37e28e7e5294": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 2.22,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "9db150bd1401c33270d0695dfd04ca347dbc3f13397338366e13760c6cad3dd6": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.47,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "90f87f04d7cb1295948d6056feeaa456ed1f27071d91eaf660d1c3f7995ba8e2": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 2.74,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "461376a14b8267d7720d4e25a51c8a34420c1d702a37eeb9acda0672c89e8fa8": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 3.46,
+  "raw": "{\"tool\": \"reply\", \"confidence\": \"high\"}"
+ },
+ "8ed653c731a6ae25cd559eede1456ac939bbb8154c802d9ddba74a21c19c077a": {
+  "tool": "verify_insurance",
+  "confidence": "high",
+  "seconds": 2.61,
+  "raw": "{\"tool\":\"verify_insurance\",\"confidence\":\"high\"}"
+ },
+ "bf94e75de5f55d1e30eb7131d62b3a5e935f3d60366077ac2a88fda6e22ffacf": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.35,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "0d7c50a716d64fcae7e77c6a6bad2f0f993ced983485659bf9d9a880aa8dd0b1": {
+  "tool": "list_my_appointments",
+  "confidence": "high",
+  "seconds": 3.38,
+  "raw": "{\"tool\":\"list_my_appointments\",\"confidence\":\"high\"}"
+ },
+ "621e67e52fca32f872958ae056551635f6cca99d2587cabee04fdd664dc88c38": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.28,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "5ecc561dbbeb59fc46c435295d904870ca889f683ea9a8cdde4b816757acd01f": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.43,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "c1fb96dcd2686ac2b31be3a1dd554816ba00c3677f8e3dc219a363b456df612a": {
+  "tool": "get_my_history",
+  "confidence": "high",
+  "seconds": 3.02,
+  "raw": "{\"tool\":\"get_my_history\",\"confidence\":\"high\"}"
+ },
+ "120a95ddcf16f129b3c4c9ef18ff07394f0598b1eea925bf9686cb9a57863692": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.55,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "fe78ab8d2a7fa09b6b403bf88fdab4643f4bd53a431d108bf0b7129d913ff6d1": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.64,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "4f514149e460485affcd32c01ae4d48c9956e4d88e9b66763ee79a0fa1295fc9": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 1.23,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "ec76f9de426268e5b48cd416b820f56c075a1dad6fe24ccf41fa6ec979faf488": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 1.23,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "7cb70634ebfb74db83183ae15609432fe16a54e933b83a25b75e26a921071d2d": {
+  "tool": "transfer",
+  "confidence": "high",
+  "seconds": 2.48,
+  "raw": "{\"tool\":\"transfer\",\"confidence\":\"high\"}"
+ },
+ "4bf3c564889fac8c2d2f4972bc5985b611a3387a320be76f84d6de5b5885efd0": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.05,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "0d405aba8275b3c013c1f1e99e5b41901d7799db3e33ce09b582e232ae1d08be": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.56,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "8b62aaf72e93971e4afcb94cde5c84c5ed063917f4af604fd1e1095219c4aed6": {
+  "tool": "register_patient",
+  "confidence": "high",
+  "seconds": 1.95,
+  "raw": "{\"tool\":\"register_patient\",\"confidence\":\"high\"}"
+ },
+ "dda767118950ca0d2ce3907160d20e5bb6d0e1ad9fe6abd16ee1ddfbcd27ffb0": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 2.35,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ },
+ "1bbd1b50f382bf1a1d33fa306646e774683219fea407172bb1526688ee1dfe32": {
+  "tool": "list_openings",
+  "confidence": "high",
+  "seconds": 2.12,
+  "raw": "{\"tool\":\"list_openings\",\"confidence\":\"high\"}"
+ },
+ "823ce49af54916c857f8ca87b418c053cd7833d24f0349cc22efd3b4b20b154f": {
+  "tool": "reply",
+  "confidence": "high",
+  "seconds": 4.26,
+  "raw": "{\"tool\":\"reply\",\"confidence\":\"high\"}"
+ }
+}

@@ -340,6 +340,24 @@ def run_reminders_now(_staff=Depends(_require_staff)):
         "results": [{k: v for k, v in r.items() if k != "steps"} for r in summary["results"]]}
 
 
+@app.get("/api/staff/waitlist")
+def staff_waitlist(_staff=Depends(_require_staff)):
+    """Waitlist entries and what the waitlist agent offered (final project)."""
+    conn = _conn()
+    return {"entries": tools.waitlist_entries(conn),
+            "decisions": conn.query("SELECT * FROM waitlist_jobs ORDER BY decided_at DESC LIMIT 100")}
+
+
+@app.post("/api/staff/waitlist/run")
+def run_waitlist_now(_staff=Depends(_require_staff)):
+    """Staff 'Run now': one pass of the waitlist agent (same code the background worker runs)."""
+    from backend import waitlist
+    with _lock:
+        summary = waitlist.run_once(_conn(), _llm())
+    return {k: v for k, v in summary.items() if k != "results"} | {
+        "results": [{k: v for k, v in r.items() if k != "steps"} for r in summary["results"]]}
+
+
 @app.post("/api/reset")
 def reset(_staff=Depends(_require_staff)):
     """Re-seed the fictional schedule and forget all conversations (staff only)."""

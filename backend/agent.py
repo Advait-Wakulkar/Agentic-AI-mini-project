@@ -975,14 +975,15 @@ def _loop(session: Session, turn: Turn, llm, approver: Approver, channel: str) -
                     if stopped:
                         return stopped
                     continue
-            extra = {"today": session.today.isoformat()} if action in ("get_my_history", "register_patient") else {}
+            extra = {"today": session.today.isoformat()} if action in ("get_my_history", "register_patient",
+                                                                       "join_waitlist") else {}
             try:
                 obs = tools.PATIENT_TOOLS[action](session.conn, patient_alias=session.patient_alias, **arg, **extra)
             except Exception as e:
                 obs = {"ok": False, "error": f"Tool '{action}' failed: {e}"}
             if action == "verify_insurance":
                 session.insurance_check = obs if obs.get("ok") else None
-            if action in ("register_patient", "verify_insurance") and obs.get("ok"):
+            if action in ("register_patient", "verify_insurance", "join_waitlist", "decline_offer") and obs.get("ok"):
                 turn.patient_context = None          # the record changed: rebuild the prompt's patient section
         else:
             # 3e. Read-only tool. Python injects who the patient is and what "today" is.
