@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "api",
-      "runtimeExecutable": "/Users/advaitwakulkar/Agentic-AI-mini-project/.venv/bin/uvicorn",
-      "runtimeArgs": ["--app-dir", "/Users/advaitwakulkar/Agentic-AI-mini-project", "backend.api:app", "--port", "8000"],
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["NO_PROXY=*", "/Users/advaitwakulkar/Agentic-AI-mini-project/.venv/bin/uvicorn", "--app-dir", "/Users/advaitwakulkar/Agentic-AI-mini-project", "backend.api:app", "--port", "8000"],
       "port": 8000
     },
     {

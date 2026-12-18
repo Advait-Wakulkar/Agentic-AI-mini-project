@@ -151,6 +151,31 @@ def test_agent_offers_the_slot_and_nothing_is_booked(conn):
     assert tools.slot_details(conn, MONDAY_9)["booked"] is False          # an offer is not a booking
 
 
+def test_offer_shows_in_the_patients_messages(conn):
+    """The patient sees the offer in their Messages panel without having to ask in the chat."""
+    from backend import notify
+    free_up(conn)
+    wid = join(conn, PATIENT)
+    waitlist.run_once(conn, ScriptedLLM([act("offer_slot", waitlist_id=wid, message=GOOD_TEXT)]), NOW)
+    [n] = waitlist.offer_notices(conn, PATIENT)
+    phone = conn.one("SELECT phone FROM patients WHERE alias = ?", (PATIENT,))["phone"]
+    assert (n["kind"], n["channel"], n["body"], n["to_address"]) == ("waitlist_offer", "sms", GOOD_TEXT, phone)
+    assert waitlist.offer_notices(conn, "Test Patient B") == []                 # nobody else sees it
+    assert notify.list_notifications(conn, PATIENT) == []                       # not stored as a sent appointment notice
+
+
+def test_each_decision_is_recorded_for_the_staff_dashboard(conn):
+    """Staff can see what the agent was given, what the model proposed, what Python checked, and who wrote the offer."""
+    free_up(conn)
+    wid = join(conn, PATIENT)
+    waitlist.RECENT.clear()
+    waitlist.run_once(conn, ScriptedLLM([act("offer_slot", waitlist_id=wid, message=GOOD_TEXT)]), NOW)
+    [run] = list(waitlist.RECENT)
+    assert run["by"] == "waitlist-agent" and run["message"] == GOOD_TEXT and run["ran_at"]
+    assert [c["waitlist_id"] for c in run["job"]["candidates"]] == [wid] and run["job"]["slot"]["dentist"] == "Dr. Chen"
+    assert [s["kind"] for s in run["steps"]] == ["MODEL_PROPOSED", "VALIDATION"] and run["steps"][1]["passed"]
+
+
 def test_a_slot_with_an_open_offer_is_not_offered_again(conn):
     free_up(conn)
     wid = join(conn, PATIENT)

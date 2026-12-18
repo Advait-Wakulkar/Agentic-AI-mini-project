@@ -20,7 +20,7 @@ REPO = "https://github.com/Advait-Wakulkar/Agentic-AI-mini-project"
 TITLE = "Bright Smile Dental: A Scheduling Agent That Refills Cancelled Slots, With Human Approval"
 
 # results of the final build (see eval/results/ and evidence/)
-TESTS = "301 / 301"
+TESTS = "304 / 304"
 BOOKING = "80 / 80, 0 false bookings"
 EDGE = "28 / 28, 0 invariant failures"
 WAITLIST = "50 / 50, 0 false bookings, 0 fallbacks"
@@ -146,7 +146,7 @@ P("Everything is graded from the database, not from the model's words, and every
   "schema with the clinic's date pinned to Friday, 20 November 2026 so results are repeatable.")
 table("Table 1. Results of the final build (Claude Haiku 5.5 agents, Jev router)", [
     ["Check", "What it covers", "Result"],
-    ["Automated tests (pytest)", "Scripted good and bad model behaviour, validator, guards, database; 24 new waitlist "
+    ["Automated tests (pytest)", "Scripted good and bad model behaviour, validator, guards, database; 26 new waitlist "
      "tests (offer, decline, expiry, cancel trigger, worker wakes at once, never offered twice)", TESTS],
     ["Waitlist eval, 10 scenarios × 5", "Real model, real database: who is offered, nobody fits, slot rebooked first, "
      "join in chat, accept → staff approve, cancel triggers, decline → next, expiry → next", WAITLIST],
@@ -212,9 +212,8 @@ bullets([
 # ---------------------------------------------------------------- 7
 P("7. Remaining limitations", h1)
 bullets([
-    "The waitlist has no screen yet: staff see it through the API, and an offer is stored in the database and "
-    "given to the chat agent when the patient next writes, but it is not shown in the patient's Messages panel or "
-    "sent as a real SMS.",
+    "Offers appear in the patient's Messages panel and the agent's decisions on the staff dashboard, but the texts "
+    "are simulated: no real SMS is sent.",
     "The slot-freed event is in-process; several server processes would need a database notification "
     "(Postgres LISTEN/NOTIFY) or a queue instead.",
     "The tool-choice experiment grades the first action of one agent with labels I wrote; differences of a point "

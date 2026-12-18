@@ -24,6 +24,7 @@ never offered the same slot twice (unique indexes on waitlist_offers).
 import json
 import logging
 import re
+from collections import deque
 from datetime import date, datetime, timedelta
 from typing import Optional
 
@@ -35,6 +36,8 @@ from backend.reminders import _message_problem
 from backend.validator import parse_proposal, validate
 
 log = logging.getLogger("waitlist")
+# The agent's recent decisions (input, model proposals, validation, outcome) for the staff dashboard. In memory only.
+RECENT: deque = deque(maxlen=20)
 
 URGENT = re.compile(r"\b(pain|hurts?|hurting|ache|aching|toothache|swollen|swelling|broken|chipped|cracked|bleed(ing)?|"
                     r"urgent|emergency|asap)\b", re.I)
@@ -219,7 +222,7 @@ def run_job(conn, llm, slot: dict, cands: list[dict], now: datetime) -> dict:
                    "message": msg, "by": "waitlist-fallback"}
         steps.append({"kind": "FALLBACK"})
     return {"slot_id": slot["slot_id"], "when": _when(slot), "candidates": [c["waitlist_id"] for c in cands],
-            "rejected": invalid, **outcome, "steps": steps}
+            "job": job, "rejected": invalid, **outcome, "steps": steps}
 
 
 def run_once(conn, llm, now: Optional[datetime] = None) -> dict:
@@ -237,6 +240,8 @@ def run_once(conn, llm, now: Optional[datetime] = None) -> dict:
         except Exception as e:    # one bad job must not stop the others
             log.warning("waitlist job for slot %s failed: %s", slot["slot_id"], str(e)[:200])
             results.append({"slot_id": slot["slot_id"], "outcome": "error", "error": str(e)[:200]})
+    stamp = datetime.now().isoformat(timespec="seconds")
+    RECENT.extend({"ran_at": stamp, **r} for r in results)
     return {"ran_at": datetime.now().isoformat(timespec="seconds"), "clinic_now": now.isoformat(timespec="minutes"),
             "lapsed_offers": closed["lapsed"], "expired_offers": closed["expired"], "jobs": len(results),
             "results": results}
@@ -245,3 +250,15 @@ def run_once(conn, llm, now: Optional[datetime] = None) -> dict:
 def offers(conn) -> list[dict]:
     return conn.query("SELECT o.*, w.patient_alias FROM waitlist_offers o JOIN waitlist w ON w.id = o.waitlist_id"
                       " ORDER BY o.offered_at, o.id")
+
+
+def offer_notices(conn, patient_alias: str) -> list[dict]:
+    """The patient's waitlist offers, shaped like notifications so the patient's Messages panel can show them.
+    The offer is a simulated text to the phone on the patient record (never an address the model chose)."""
+    rows = conn.query("SELECT o.id, o.message, o.offered_at, o.outcome, p.phone FROM waitlist_offers o"
+                      " JOIN waitlist w ON w.id = o.waitlist_id JOIN patients p ON p.alias = w.patient_alias"
+                      " WHERE w.patient_alias = ? ORDER BY o.id DESC", (patient_alias,))
+    return [{"id": -r["id"], "appointment_id": None, "patient_alias": patient_alias, "kind": "waitlist_offer",
+             "channel": "sms", "to_address": r["phone"] or "phone on file", "subject": None, "body": r["message"],
+             "has_invite": False, "status": "simulated", "sent_by": "waitlist-agent", "created_at": r["offered_at"],
+             "outcome": r["outcome"]} for r in rows]

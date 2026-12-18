@@ -9,7 +9,7 @@ every proposal, runs the tools, and nothing changes until a **staff member** app
 All data is fictional: patients are aliases like `Test Patient A` with made-up profiles.
 
 **At a glance:** 4 agents + a router · 21 actions (scheduling 15, FAQ 5, reminders 3, waitlist 2) · every change needs a human ·
-301 automated tests · real-model scenario eval, router eval, waitlist eval, tool-choice experiment, adversarial edge battery
+304 automated tests · real-model scenario eval, router eval, waitlist eval, tool-choice experiment, adversarial edge battery
 and logged demos, all graded from the database.
 
 ## Final project: what is new beyond the mini-project
@@ -67,9 +67,12 @@ cp .env.example .env            # set DATABASE_URL (Supabase), pick a model prov
 Two terminals:
 
 ```bash
-.venv/bin/uvicorn backend.api:app --port 8000      # Python agent + API
+NO_PROXY="*" .venv/bin/uvicorn backend.api:app --port 8000   # Python agent + API
 npm --prefix frontend install && npm --prefix frontend run dev   # UI at http://localhost:3000
 ```
+
+`NO_PROXY="*"` is for macOS: without it, Python looks up the system proxy settings from a worker thread,
+which can crash the server (segmentation fault). Leave it out if you need a proxy to reach the model provider.
 
 **Patient chat** (`/`)
 - Example prompts for every case: book, cancel, move, office questions. Each reply shows which agent answered and
@@ -86,6 +89,8 @@ npm --prefix frontend install && npm --prefix frontend run dev   # UI at http://
   reschedule, and whether the chat is still open. Approve / Deny. Requests are stored in the database, so staff can
   still decide after a server restart (the change is applied directly; the patient sees it in their list).
 - **History (audit log)**: every human decision, who made it, and the outcome after re-reading the DB.
+- **Waitlist agent**: who is waiting, and every decision the agent made (freed slot, candidates, the model's raw
+  proposal, Python's check, and whether the AI or the template fallback wrote the offer).
 - **Reminder agent** log with **Run now**: every email and text it sent, real or simulated.
 - Model picker and **Reset schedule** are staff-only.
 
@@ -272,7 +277,7 @@ Terminal alternative: `.venv/bin/python -m backend.cli --reset-db` (type `y` / `
 ## Testing and evaluation
 
 ```bash
-.venv/bin/python -m pytest -q                                   # 301 deterministic tests (scripted fake model, private schema, ~10 min on Supabase)
+.venv/bin/python -m pytest -q                                   # 304 deterministic tests (scripted fake model, private schema, ~10 min on Supabase)
 .venv/bin/python -m eval.waitlist_eval --runs 5                 # final project: waitlist agent, 10 scenarios × 5 runs, DB-graded
 .venv/bin/python -m eval.tool_choice_eval --repeats 5           # final project: tool-choice experiment (no database needed)
 .venv/bin/python -m eval.tool_choice_eval --provider ollama --model qwen3:1.7b --repeats 3
@@ -419,7 +424,8 @@ evidence/         JSON run records, demo logs, edge-battery reports (real contac
 - Conversations live in server memory; after a restart staff can still decide queued requests, but the chat starts fresh.
 - Small local models make more formatting mistakes; the validator catches them but runs take more steps.
 - Eval sample sizes are small; see each results file for the caveat.
-- Waitlist offers are simulated texts; "no answer" is measured on the clinic clock, and the staff dashboard shows the
-  waitlist only through the API (`/api/staff/waitlist`), not yet in the UI.
+- Waitlist offers are simulated texts (shown in the patient's Messages panel); "no answer" is measured on the clinic
+  clock. The staff dashboard's **Waitlist agent** panel shows who is waiting and each decision with its trace; that
+  log is kept in memory and clears when the server restarts.
 - The tool-choice experiment grades the FIRST action of one agent on author-written labels; it does not exercise the
   router or later steps.

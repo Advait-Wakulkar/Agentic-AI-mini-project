@@ -144,6 +144,7 @@ class Session:
     last_intent: str = ""                                # router intent of the previous message
     owner_id: Optional[str] = None                       # signed-in user who owns this conversation
     events: list = field(default_factory=list)           # finished turns the patient UI has not shown yet
+    resuming: Optional[dict] = None                      # request staff decided; the agent is still replying
     insurance_check: Optional[dict] = None               # last (simulated) eligibility result in this conversation
 
 

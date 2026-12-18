@@ -54,6 +54,25 @@ export type ReminderStatus = {
   notifications: Notice[];
 };
 
+export type WaitlistEntry = {
+  id: number; patient_alias: string; provider: string | null; earliest_date: string; latest_date: string;
+  part_of_day: string | null; reason: string; status: string; created_at: string;
+};
+
+export type WaitlistStep = {
+  kind: string; raw?: string; passed?: boolean; errors?: string[]; error?: string;
+};
+
+export type WaitlistRun = {
+  ran_at: string; slot_id: string; when?: string; outcome: string; by?: string; patient?: string; message?: string;
+  reason?: string; rejected?: number; error?: string;
+  job?: { slot: { date: string; weekday: string; time: string; dentist: string };
+          candidates: { waitlist_id: number; first_name: string; waiting_since: string; reason: string; wants: string }[] };
+  steps?: WaitlistStep[];
+};
+
+export type WaitlistStatus = { entries: WaitlistEntry[]; agent_runs: WaitlistRun[] };
+
 export type Visit ={ date: string; time: string; provider: string; service: string; status: string; note: string | null };
 
 export type PatientHistory = {
@@ -208,6 +227,7 @@ export const api = {
   inviteUrl: (id: number, patient?: string) =>
     `/api/notifications/${id}/invite.ics${patient ? `?patient=${encodeURIComponent(patient)}` : ""}`,
   reminderStatus: () => call<ReminderStatus>("/staff/notifications"),
+  waitlistStatus: () => call<WaitlistStatus>("/staff/waitlist"),
   runReminders: () =>
     call<{ jobs: number; fallbacks: number; results: { kind: string; when: string; sent: Record<string, string> }[] }>(
       "/staff/reminders/run", { method: "POST" }),
