@@ -197,7 +197,9 @@ def session_events(session_id: str, user=Depends(auth.current_user)):
     session = _session(session_id, user)
     with _events_lock:
         events, session.events = session.events, []
-    return {"pending": session.pending["request"] if session.pending else None, "events": events}
+        resuming = session.resuming
+    pending = session.pending["request"] if session.pending else (resuming if not events else None)
+    return {"pending": pending, "events": events}
 
 
 @app.get("/api/appointments")
@@ -264,9 +266,15 @@ def staff_decide(request_id: int, body: DecideIn, staff=Depends(_require_staff))
             raise HTTPException(409, "This appointment time has already passed; the request has expired.")
         session = _state["sessions"].get(row["session_id"])
         if session and session.pending and session.pending.get("request_id") == request_id:
-            turn = resume_turn(session, body.approved, _llm(), decider_name=_decider().name, channel=who)
-            with _events_lock:
-                session.events.append(_turn_payload(session, turn))
+            # resume_turn clears session.pending before the model writes its reply; until the reply is queued the
+            # patient's chat must still see "waiting", or it stops polling and never shows the reply.
+            session.resuming = session.pending["request"]
+            try:
+                turn = resume_turn(session, body.approved, _llm(), decider_name=_decider().name, channel=who)
+                with _events_lock:
+                    session.events.append(_turn_payload(session, turn))
+            finally:
+                session.resuming = None
         else:
             result = tools.decide_and_apply(conn, row["request"], body.approved, who)
             tools.close_request(conn, request_id, "approved" if body.approved else "denied", who,
@@ -308,8 +316,11 @@ def _stop_reminder_agent():
 
 @app.get("/api/notifications")
 def patient_notifications(patient: str | None = None, user=Depends(auth.current_user)):
-    """The patient's own messages (confirmations, reminders, invites)."""
-    return notify.list_notifications(_conn(), _patient_for(user, patient), limit=50)
+    """The patient's own messages (confirmations, reminders, invites, waitlist offers)."""
+    from backend import waitlist
+    conn, alias = _conn(), _patient_for(user, patient)
+    items = notify.list_notifications(conn, alias, limit=50) + waitlist.offer_notices(conn, alias)
+    return sorted(items, key=lambda n: str(n["created_at"]), reverse=True)[:50]
 
 
 @app.get("/api/notifications/{notification_id}/invite.ics")
@@ -340,6 +351,26 @@ def run_reminders_now(_staff=Depends(_require_staff)):
         "results": [{k: v for k, v in r.items() if k != "steps"} for r in summary["results"]]}
 
 
+@app.get("/api/staff/waitlist")
+def staff_waitlist(_staff=Depends(_require_staff)):
+    """Waitlist entries and what the waitlist agent offered (final project)."""
+    conn = _conn()
+    from backend import waitlist
+    return {"entries": tools.waitlist_entries(conn),
+            "decisions": conn.query("SELECT * FROM waitlist_jobs ORDER BY decided_at DESC LIMIT 100"),
+            "agent_runs": list(reversed(waitlist.RECENT))}      # newest first: input, proposals, checks, outcome
+
+
+@app.post("/api/staff/waitlist/run")
+def run_waitlist_now(_staff=Depends(_require_staff)):
+    """Staff 'Run now': one pass of the waitlist agent (same code the background worker runs)."""
+    from backend import waitlist
+    with _lock:
+        summary = waitlist.run_once(_conn(), _llm())
+    return {k: v for k, v in summary.items() if k != "results"} | {
+        "results": [{k: v for k, v in r.items() if k != "steps"} for r in summary["results"]]}
+
+
 @app.post("/api/reset")
 def reset(_staff=Depends(_require_staff)):
     """Re-seed the fictional schedule and forget all conversations (staff only)."""
@@ -348,4 +379,6 @@ def reset(_staff=Depends(_require_staff)):
             _state["conn"].close()
         _state["conn"] = db.init_db(config.DATABASE_URL, config.today(), reset=True)
         _state["sessions"].clear()
+        from backend import waitlist
+        waitlist.RECENT.clear()                  # the waitlist agent's decision log belongs to the old schedule
     return {"ok": True}

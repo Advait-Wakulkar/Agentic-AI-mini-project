@@ -13,7 +13,7 @@ import hashlib
 import json
 import re
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from backend import config
 from backend.db import PROFILE_FIELDS, Database, IntegrityError
@@ -398,20 +398,23 @@ def get_my_history(conn, patient_alias: str, today: str) -> dict:
                         "no_shows": sum(1 for v in visits if v["status"] == "no_show")}}
 
 
+NEW_PATIENT_NOTE = ("NEW PATIENT: no record on file yet. Before you can request a booking you must collect, in the chat: "
+    "first name, last name, date of birth, phone, email, and insurance provider with member ID (or 'self-pay'). "
+    "Ask only for what is still missing, a few details at a time, and never invent or guess a value. "
+    "This is a demo, so made-up details are expected (e.g. a phone in the 555-0100 to 555-0199 range and an "
+    "email ending in @example.com), but do NOT judge the details yourself: some real addresses are approved "
+    "by the office. When you have everything, call register_patient with exactly what the patient gave; "
+    "Python checks every field and returns invalid_fields for anything not accepted. Only then ask them to "
+    "correct those fields. They may look at openings first.")
+
+
 def patient_context(conn, patient_alias: str, today: str) -> str:
     """A short, factual summary for the agent's system prompt (from the database, not from the model)."""
     h = get_my_history(conn, patient_alias, today)
     if not h.get("ok"):
         return ""
     if not h["registered"]:
-        return ("NEW PATIENT: no record on file yet. Before you can request a booking you must collect, in the chat: "
-                "first name, last name, date of birth, phone, email, and insurance provider with member ID (or 'self-pay'). "
-                "Ask only for what is still missing, a few details at a time, and never invent or guess a value. "
-                "This is a demo, so made-up details are expected (e.g. a phone in the 555-0100 to 555-0199 range and an "
-                "email ending in @example.com), but do NOT judge the details yourself: some real addresses are approved "
-                "by the office. When you have everything, call register_patient with exactly what the patient gave; "
-                "Python checks every field and returns invalid_fields for anything not accepted. Only then ask them to "
-                "correct those fields. They may look at openings first.")
+        return NEW_PATIENT_NOTE
     p, s = h["profile"], h["summary"]
     ins = ("self-pay" if (p["insurance_provider"] or "").lower() in SELF_PAY
            else f"{p['insurance_provider']} (member ID {p['insurance_member_id']}; eligibility {p['insurance_status']})")
@@ -426,6 +429,16 @@ def patient_context(conn, patient_alias: str, today: str) -> str:
                                                                    f"{last['provider']}" if last else "")
              + (f", {s['no_shows']} no-show(s)" if s["no_shows"] else "") + ". Use get_my_history for the full list.",
              "Greet them by first name. Do not ask for details that are already on file."]
+    offer = active_offer(conn, patient_alias)
+    if offer:
+        lines.append(f"WAITLIST OFFER (texted to them): {offer['date']} {offer['time']} with {offer['provider']}, "
+                     f"slot_id {offer['slot_id']}. If they want it, request it with book_appointment and this slot_id "
+                     "(staff still approve). If they say no, use decline_offer so the next person gets it.")
+    else:
+        wait = conn.one("SELECT earliest_date, latest_date FROM waitlist WHERE patient_alias = ? AND status = 'waiting'",
+                        (patient_alias,))
+        if wait:
+            lines.append(f"On the waitlist for {wait['earliest_date']} to {wait['latest_date']}.")
     return "\n".join(lines)
 
 
@@ -584,7 +597,113 @@ def send_calendar_invite(conn, patient_alias: str, appointment_id) -> dict:
 
 
 # Patient tools: the harness injects patient_alias (and today) so they only touch this patient's record.
+# ---------------------------------------------------------------------------
+# Waitlist (final project). A patient for whom no open time works joins the
+# waitlist; when a slot frees up (a cancellation), the waitlist agent offers it.
+# An offer is only a text: booking it goes through the normal staff approval.
+# ---------------------------------------------------------------------------
+
+def join_waitlist(conn, patient_alias: str, reason: str, today: str, provider: str | None = None,
+                  earliest_date: str | None = None, latest_date: str | None = None,
+                  part_of_day: str | None = None) -> dict:
+    if not is_registered(conn, patient_alias):
+        return {"ok": False, "error": "New patients must be registered (register_patient) before joining the waitlist."}
+    pid = None
+    if provider and provider.strip().lower() not in ("any", "anyone", "any dentist", "no preference"):
+        pid = _provider_id(conn, provider)
+        if pid is None:
+            return {"ok": False, "error": f"Unknown provider '{provider}'. Known: Dr. Rivera, Dr. Chen, Dr. Okafor."}
+    start = date.fromisoformat(today) + timedelta(days=1)
+    earliest = earliest_date or start.isoformat()
+    latest = latest_date or (date.fromisoformat(earliest) + timedelta(days=14)).isoformat()
+    if latest < earliest:
+        return {"ok": False, "error": "latest_date is before earliest_date."}
+    active = conn.one("SELECT id FROM waitlist WHERE patient_alias = ? AND status IN ('waiting', 'offered')", (patient_alias,))
+    if active:
+        conn.run("UPDATE waitlist SET status = 'closed', closed_reason = 'replaced by a new request' WHERE id = ?",
+                 (active["id"],))
+    wid = conn.insert(
+        "INSERT INTO waitlist (patient_alias, provider_id, earliest_date, latest_date, part_of_day, reason, created_at)"
+        " VALUES (?,?,?,?,?,?,?)",
+        (patient_alias, pid, earliest, latest, part_of_day, reason.strip(), datetime.now().isoformat(timespec="seconds")))
+    prov = conn.one("SELECT name FROM providers WHERE id = ?", (pid,))["name"] if pid else "any dentist"
+    return {"ok": True, "waitlist_id": wid, "window": f"{earliest} to {latest}", "provider": prov,
+            "part_of_day": part_of_day or "any time", "replaced_earlier_request": bool(active),
+            "note": "On the waitlist. If a matching slot frees up, the patient gets a text offer; booking it still "
+                    "needs staff approval."}
+
+
+def waitlist_entries(conn, status: str | None = None) -> list[dict]:
+    sql = ("SELECT w.*, p.name AS provider FROM waitlist w LEFT JOIN providers p ON p.id = w.provider_id")
+    params: tuple = ()
+    if status:
+        sql += " WHERE w.status = ?"
+        params = (status,)
+    return conn.query(sql + " ORDER BY w.created_at, w.id", params)
+
+
+def active_offer(conn, patient_alias: str) -> dict | None:
+    """The slot currently offered to this patient, if it is still open."""
+    row = conn.one("SELECT o.id AS offer_id, o.waitlist_id, o.slot_id FROM waitlist_offers o"
+                   " JOIN waitlist w ON w.id = o.waitlist_id"
+                   " WHERE w.patient_alias = ? AND o.outcome = 'pending'", (patient_alias,))
+    if not row:
+        return None
+    slot = slot_details(conn, row["slot_id"])
+    if slot is None or slot["booked"]:
+        return None
+    return {"waitlist_id": row["waitlist_id"], "offer_id": row["offer_id"], **slot}
+
+
+def close_waitlist_after_booking(conn, patient_alias: str, slot_id: str) -> None:
+    """A verified booking ends the patient's wait; an open offer of that slot counts as accepted."""
+    now = datetime.now().isoformat(timespec="seconds")
+    conn.run("UPDATE waitlist_offers SET outcome = 'accepted', closed_at = ? WHERE outcome = 'pending' AND slot_id = ?"
+             " AND waitlist_id IN (SELECT id FROM waitlist WHERE patient_alias = ?)", (now, slot_id, patient_alias))
+    conn.run("UPDATE waitlist SET status = 'closed', offered_slot_id = NULL, closed_reason = ? WHERE patient_alias = ?"
+             " AND status IN ('waiting', 'offered')",
+             (f"booked {slot_id}", patient_alias))
+
+
+def decline_offer(conn, patient_alias: str, reason: str = "") -> dict:
+    """The patient does not want the slot they were offered. They stay on the waitlist; the slot goes to the next person."""
+    offer = conn.one("SELECT o.id, o.slot_id, o.waitlist_id FROM waitlist_offers o JOIN waitlist w ON w.id = o.waitlist_id"
+                     " WHERE w.patient_alias = ? AND o.outcome = 'pending'", (patient_alias,))
+    if not offer:
+        return {"ok": False, "error": "This patient has no open waitlist offer."}
+    now = datetime.now().isoformat(timespec="seconds")
+    conn.run("UPDATE waitlist_offers SET outcome = 'declined', closed_at = ? WHERE id = ?", (now, offer["id"]))
+    conn.run("UPDATE waitlist SET status = 'waiting', offered_slot_id = NULL WHERE id = ?", (offer["waitlist_id"],))
+    slot_freed(offer["slot_id"])
+    return {"ok": True, "declined": offer["slot_id"],
+            "note": "Declined. The patient stays on the waitlist for other times; the slot goes to the next person."}
+
+
+# Listeners for "a slot just became free" (a verified cancellation or reschedule, or a declined offer).
+# The background worker registers one so the waitlist agent runs at once instead of at its next tick.
+_slot_freed_listeners: list = []
+
+
+def on_slot_freed(callback) -> None:
+    _slot_freed_listeners.append(callback)
+
+
+def remove_slot_freed_listener(callback) -> None:
+    if callback in _slot_freed_listeners:
+        _slot_freed_listeners.remove(callback)
+
+
+def slot_freed(slot_id: str) -> None:
+    for cb in list(_slot_freed_listeners):
+        try:
+            cb(slot_id)
+        except Exception:   # a listener must never break the patient's request
+            pass
+
+
 PATIENT_TOOLS = {
+    "join_waitlist": join_waitlist,
+    "decline_offer": decline_offer,
     "get_my_history": get_my_history,
     "register_patient": register_patient,
     "verify_insurance": verify_insurance,
@@ -646,4 +765,11 @@ def decide_and_apply(conn, request: dict, approved: bool, decided_by: str) -> di
     saved = commit_action(conn, request, approval_id)
     verified = verify_action(conn, request)
     outcome = "verified" if (saved.get("ok") and verified) else f"not_saved: {saved.get('error', 'could not verify')}"
+    if outcome == "verified" and request.get("action", "book") in ("book", "reschedule"):
+        close_waitlist_after_booking(conn, request["patient_alias"], request["slot_id"])
+    if outcome == "verified" and request.get("action") in ("cancel", "reschedule"):
+        # the old slot is free again: wake the waitlist agent now (event), not at its next tick (polling)
+        freed = request["slot_id"] if request["action"] == "cancel" else (request.get("from") or {}).get("slot_id")
+        if freed:
+            slot_freed(freed)
     return {"approval_id": approval_id, "approved": True, "saved": saved, "verified": verified, "outcome": outcome}

@@ -60,6 +60,28 @@ def test_booking_waits_for_staff_then_patient_sees_result(client):
     assert hist[0]["action"] == "book" and hist[0]["outcome"] == "verified"
 
 
+def test_chat_keeps_waiting_while_the_agent_writes_its_reply(client):
+    """Regression: resume_turn cleared `pending` before the model wrote the reply, so a poll in between saw
+    "not waiting, no reply" and the chat stopped polling for good (stuck on "waiting for staff")."""
+    seen, decided = [], []
+
+    class PollingLLM(ScriptedLLM):
+        def chat(self, messages):
+            if decided and not seen:                       # staff clicked Approve; the reply is not queued yet
+                seen.append(api.session_events(sid, None))
+            return super().chat(messages)
+
+    sid = start(client, [])
+    api._state["llm"] = PollingLLM(list(BOOK_SCRIPT))
+    client.post("/api/chat", json={"session_id": sid, "message": f"Book Dr. Chen {BUSY_TUESDAY} at 9am"})
+    rid = client.get("/api/staff/requests").json()[0]["id"]
+    decided.append(True)
+    client.post(f"/api/staff/requests/{rid}/decide", json={"approved": True})
+    assert seen and seen[0]["events"] == [] and seen[0]["pending"]["slot_id"] == SLOT   # still "waiting"
+    ev = client.get(f"/api/session/{sid}/events").json()
+    assert ev["pending"] is None and ev["events"][0]["stop_reason"] == "booked_verified"
+
+
 def test_deny_saves_nothing(client):
     sid = start(client, [act("book_appointment", slot_id=SLOT, reason="cleaning"),
                          act("reply", message="Staff declined that booking. Want another time?")])

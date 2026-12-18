@@ -47,7 +47,7 @@ const INSURANCE_LABEL: Record<string, string> = {
 
 const VISIT_STATUS: Record<string, string> = { completed: "text-good", no_show: "text-bad", cancelled: "text-muted" };
 
-const KIND_LABEL: Record<string, string> = { confirmation: "Confirmation", reminder: "Reminder", invite: "Calendar invite" };
+const KIND_LABEL: Record<string, string> = { confirmation: "Confirmation", reminder: "Reminder", invite: "Calendar invite", waitlist_offer: "Waitlist offer" };
 
 function Messages({ items, patient }: { items: Notice[]; patient?: string }) {
   if (items.length === 0)
@@ -247,7 +247,7 @@ export default function Home() {
   // While a request waits for staff, poll for the decision; the agent's follow-up reply arrives here.
   useEffect(() => {
     if (!pending || !sessionId) return;
-    const t = setInterval(async () => {
+    const poll = async () => {
       try {
         const ev = await api.events(sessionId);
         if (ev.events.length) {
@@ -265,8 +265,18 @@ export default function Home() {
             "This conversation ended because the server restarted. Your request is still with our staff; check My appointments later." }]);
         } /* otherwise a temporary network error: keep polling */
       }
-    }, 3000);
-    return () => clearInterval(t);
+    };
+    const t = setInterval(poll, 3000);
+    // Browsers slow timers down in background tabs (e.g. while staff approve in another tab):
+    // check at once when this tab is shown again.
+    const onShow = () => { if (document.visibilityState === "visible") poll(); };
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("focus", onShow);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("focus", onShow);
+    };
   }, [pending, sessionId, addTurn, refreshData]);
 
   async function send(text: string) {

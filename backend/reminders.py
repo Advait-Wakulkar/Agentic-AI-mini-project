@@ -216,30 +216,41 @@ class ReminderWorker(threading.Thread):
         self.interval = interval or config.REMINDER_INTERVAL_SECONDS
         self._llm, self._conn_factory = llm, conn_factory
         self._halt = threading.Event()
+        self._wake = threading.Event()     # set by tools.slot_freed(): run the waitlist agent now, not at the next tick
         self.last_summary: Optional[dict] = None
+        self.last_waitlist: Optional[dict] = None
         self.last_error: Optional[str] = None
         self.ticks = 0
 
+    def wake(self, slot_id: str | None = None):
+        self._wake.set()
+
     def run(self):
         conn = None
+        tools.on_slot_freed(self.wake)
         while not self._halt.is_set():
             try:
                 if conn is None:
                     conn = (self._conn_factory or (lambda: db.Database(config.DATABASE_URL)))()
                     self._llm = self._llm or get_provider()
                 self.last_summary = run_once(conn, self._llm)
+                from backend import waitlist          # local import: waitlist imports this module
+                self.last_waitlist = waitlist.run_once(conn, self._llm)
                 self.last_error = None
             except Exception as e:     # keep running: a bad tick must not kill the background agent
                 self.last_error = str(e)[:300]
                 log.warning("reminder agent tick failed: %s", self.last_error)
                 conn = None if isinstance(e, db.DatabaseError) else conn
             self.ticks += 1
-            self._halt.wait(self.interval)
+            self._wake.wait(self.interval)       # a freed slot wakes us early; otherwise the regular tick
+            self._wake.clear()
+        tools.remove_slot_freed_listener(self.wake)
         if conn is not None and self._conn_factory is None:
             conn.close()
 
     def stop(self):
         self._halt.set()
+        self._wake.set()
 
 
 def main():
